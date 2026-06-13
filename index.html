@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizHubGY Product Opportunity Roadmap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,200" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2C4D90;
+      --primary-dark: #1a3a6a;
+      --primary-light: #D9E2FF;
+      --plum: #7B4D8F;
+      --plum-light: #EDE4F0;
+      --green: #2E7D32;
+      --green-dark: #1B5E20;
+      --green-light: #E8F5E9;
+      --amber: #F57F17;
+      --amber-dark: #E65100;
+      --amber-light: #FFF8E1;
+      --red: #C62828;
+      --red-light: #FFEBEE;
+      --surface: #F8F9FD;
+      --surface2: #F0F2F8;
+      --surface3: #E8EAF0;
+      --surface4: #DDE0E8;
+      --border: #E0E3EB;
+      --text: #1A1D29;
+      --text2: #4A4E5E;
+      --text3: #7A7E8E;
+      --bg: #F5F6FA;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand img { height: 48px; width: auto; }
+    .nav-brand span { font-size: 18px; font-weight: 700; color: var(--text); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text2); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a.active { color: var(--primary); font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #2C4D90, #1a3a6a);
+      color: white;
+      padding: 48px 0 40px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+    .hero p { font-size: 15px; opacity: 0.85; margin-top: 8px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .hero .update-date { font-size: 12px; opacity: 0.6; margin-top: 12px; }
+    .hero .stats-row {
+      display: flex; justify-content: center; gap: 48px;
+      margin-top: 28px;
+    }
+    .hero .stat { text-align: center; }
+    .hero .stat-num { font-size: 28px; font-weight: 800; }
+    .hero .stat-label { font-size: 12px; opacity: 0.7; }
+
+    /* Section */
+    .section { padding: 40px 0; }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .icon { font-size: 20px; color: var(--primary); }
+    .section-subtitle { font-size: 13px; color: var(--text3); margin-top: -16px; margin-bottom: 20px; }
+
+    /* Opportunity Cards */
+    .opp-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .opp-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.2s ease;
+    }
+    .opp-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .opp-rank {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+    .rank-1 { background: var(--red); }
+    .rank-2 { background: var(--amber); }
+    .rank-3 { background: var(--amber-dark); }
+    .rank-other { background: var(--surface4); color: var(--text2); }
+    .opp-body { flex: 1; }
+    .opp-body h3 { font-size: 15px; font-weight: 600; }
+    .opp-body .tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; padding: 2px 8px; border-radius: 20px;
+    }
+    .tag-new { background: var(--green-light); color: var(--green-dark); }
+    .tag-growing { background: var(--amber-light); color: var(--amber-dark); }
+    .tag-established { background: var(--surface3); color: var(--text3); }
+    .tag-urgent { background: var(--red-light); color: var(--red); }
+    .opp-score {
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .opp-score .score-num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .opp-score .score-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Score Breakdown */
+    .score-breakdown { display: flex; gap: 6px; margin-top: 8px; }
+    .sb { width: 16px; height: 6px; border-radius: 3px; }
+    .sb-on { background: var(--primary); }
+    .sb-off { background: var(--surface4); }
+
+    /* Roadmap Timeline */
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 15px; top: 4px; bottom: 4px;
+      width: 2px; background: var(--surface4);
+    }
+    .tl-item { position: relative; margin-bottom: 28px; }
+    .tl-dot {
+      position: absolute; left: -33px; top: 3px;
+      width: 20px; height: 20px;
+      border-radius: 50%; border: 2px solid white;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tl-dot .dot-fill { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-now { background: var(--primary); }
+    .dot-next { background: var(--amber); }
+    .dot-future { background: var(--surface4); }
+    .tl-card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+    .tl-card h4 { font-size: 14px; font-weight: 600; }
+    .tl-card .tl-tag { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .tl-card p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+    /* Search Demand Table */
+    .demand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .demand-card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .demand-card .query { font-size: 14px; font-weight: 500; }
+    .demand-card .signals { display: flex; gap: 4px; margin-top: 6px; }
+    .signal-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .signal-5 { background: var(--red); }
+    .signal-4 { background: var(--amber); }
+    .signal-3 { background: var(--primary); }
+    .signal-2 { background: var(--surface4); }
+    .signal-1 { background: var(--surface3); }
+    .demand-card .insight { font-size: 12px; color: var(--text3); margin-top: 6px; }
+
+    /* Category Pills */
+    .category-filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    /* Velocity Bars */
+    .velocity-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .velocity-item { display: flex; align-items: center; gap: 12px; }
+    .velocity-item .label { font-size: 13px; font-weight: 500; flex: 1; }
+    .velocity-item .bar-bg { flex: 2; height: 8px; background: var(--surface3); border-radius: 4px; overflow: hidden; }
+    .velocity-item .bar-fill { height: 100%; border-radius: 4px; }
+    .velocity-item .pct { font-size: 12px; font-weight: 600; width: 32px; text-align: right; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text3);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero .stats-row { gap: 24px; flex-wrap: wrap; }
+      .demand-grid { grid-template-columns: 1fr; }
+      .velocity-list { grid-template-columns: 1fr; }
+      .opp-card { flex-wrap: wrap; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 24px; }
+      .hero .stats-row { gap: 16px; }
+      .hero .stat-num { font-size: 22px; }
+    }
+
+    /* === DATA (embedded from archive + analysis) === */
+    .hidden-data { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-brand">
+      <img src="https://raw.githubusercontent.com/rono1503/bizhubgy-content-styles/main/logo.png" alt="BizHubGY" onerror="this.style.display='none'">
+      <span>Product Roadmap</span>
+    </a>
+    <div class="nav-links">
+      <a href="#pipeline" class="active">Pipeline</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#demand">Search Demand</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>🇬🇾 Product Opportunity Roadmap</h1>
+    <p>Reverse keyword research + market intelligence driving what BizHubGY builds next. Updated monthly.</p>
+    <div class="update-date">Last updated: June 12, 2026 · Next update: July 15, 2026</div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Opportunities Tracked</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">In Pipeline</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Building Now</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">9</div>
+        <div class="stat-label">Search Signals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pipeline Section -->
+<section class="section" id="pipeline">
+  <div class="container">
+    <h2 class="section-title">
+      <span class="material-symbols-outlined icon">track_changes</span>
+      Opportunity Pipeline
+    </h2>
+    <p class="section-subtitle">Ranked by demand signal × BizHubGY fit × competition × timing urgency</p>
+
+    <div class="category-filters">
+      <span class="filter-pill active" data-filter="all">All</span>
+      <span class="filter-pill" data-filter="build">Building Now</span>
+      <span class="filter-pill" data-filter="finance">Financing</span>
+      <span class="filter-pill" data-filter="compliance">Compliance</span>
+      <span class="filter-pill" data-filter="tenders">Tenders</span>
+      <span class="filter-pill" data-filter="tools">Tools</span>
+    </div>
+
+    <div class="opp-grid" id="oppGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap Section -->
+<section class="section" id="roadmap" style="background: var(--surface);">
+  <div class="container">
+    <h2 class="section-title">
+      <span class="material-symbols-outlined icon">map</span>
+      Build Roadmap
+    </h2>
+    <p class="section-subtitle">Timeline of when each product ships</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-now"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--green-dark);">🔴 BUILDING NOW</span>
+          <h4>Development Bank Loan Readiness Wizard</h4>
+          <p>Guided tool that assesses SME eligibility for the GYD$3M 0% loan and generates a personalized prep checklist</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-now"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--green-dark);">🔴 BUILDING NOW</span>
+          <h4>AI Receptionist (WhatsApp + Multi-Channel)</h4>
+          <p>Automated customer response tool answering common SME questions 24/7 across WhatsApp, FB Messenger, Instagram</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-next"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--amber-dark);">🟡 NEXT (Jul 2026)</span>
+          <h4>Government Services Navigator</h4>
+          <p>One portal linking all digitized government services (GRA, DCRA, NIS, Local Content, Digital ID) with step-by-step guides</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-next"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--amber-dark);">🟡 NEXT (Jul 2026)</span>
+          <h4>Local Content Certification Tool</h4>
+          <p>Document checklist + submission tracker + timeline for the Local Content Secretariat's accelerated certification process</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-future"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--text3);">⚪ Q3 2026</span>
+          <h4>Business Plan Builder</h4>
+          <p>Template + guided wizard for creating bank-ready business plans (required for Development Bank loans)</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-future"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--text3);">⚪ Q3 2026</span>
+          <h4>GRA Tax Calculator + NIS Calculator</h4>
+          <p>Simple calculators for SME taxes, NIS contributions, and VAT obligations — huge SEO value</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-future"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--text3);">⚪ Q4 2026</span>
+          <h4>Compare Vertical (Banks, Internet, Accounting)</h4>
+          <p>Comparison pages for "best X in Guyana" queries — affiliate/referral revenue model</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"><div class="dot-fill dot-future"></div></div>
+        <div class="tl-card">
+          <span class="tl-tag" style="color: var(--text3);">⚪ Q4 2026</span>
+          <h4>Construction Cost Estimator</h4>
+          <p>Cost calculator targeting "how much to build in Guyana" searches — monetized with contractor leads</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search Demand Section -->
+<section class="section" id="demand">
+  <div class="container">
+    <h2 class="section-title">
+      <span class="material-symbols-outlined icon">trending_up</span>
+      Search Demand Signals
+    </h2>
+    <p class="section-subtitle">Real queries Guyanese are searching — ranked by intensity</p>
+
+    <div class="demand-grid" id="demandGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Velocity Section -->
+<section class="section" style="background: var(--surface);">
+  <div class="container">
+    <h2 class="section-title">
+      <span class="material-symbols-outlined icon">speed</span>
+      Opportunity Velocity
+    </h2>
+    <p class="section-subtitle">How fast each opportunity is growing relative to last month</p>
+    <div class="velocity-list" id="velocityList">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>BizHubGY Product Opportunity Roadmap · Built from reverse keyword research · Updated monthly</p>
+  </div>
+</footer>
+
+<script>
+// === DATA ===
+const opportunities = [
+  {
+    rank: 1,
+    title: 'Development Bank Loan Readiness Wizard',
+    category: 'finance',
+    stage: 'build',
+    tag: 'Building Now',
+    tagClass: 'tag-urgent',
+    score: { total: 19, demand: 5, fit: 5, timing: 5, competition: 4 },
+    evidence: '0% loans up to GYD$3M bill tabled Jun 5. "How to apply" searches spiking. No existing tool.',
+    action: 'Build guided wizard on BizHubGY'
+  },
+  {
+    rank: 2,
+    title: 'Government Services Navigator',
+    category: 'tools',
+    stage: 'next',
+    tag: 'Next Up',
+    tagClass: 'tag-growing',
+    score: { total: 18, demand: 5, fit: 5, timing: 4, competition: 4 },
+    evidence: 'eProcure, GRA padna app, DCRA online, Local Content App, NIS online — all new digital services creating "how to" search gaps',
+    action: 'Build one portal linking all services'
+  },
+  {
+    rank: 3,
+    title: 'Local Content Certification Tool',
+    category: 'compliance',
+    stage: 'next',
+    tag: 'Next Up',
+    tagClass: 'tag-growing',
+    score: { total: 17, demand: 4, fit: 5, timing: 5, competition: 3 },
+    evidence: '1,032 certified companies. Certification times slashed to 5-21 days. 20 new service areas coming. $743M flowed to local firms in 2024.',
+    action: 'Document checklist + submission tracker'
+  },
+  {
+    rank: 4,
+    title: 'AI Receptionist',
+    category: 'tools',
+    stage: 'build',
+    tag: 'Building Now',
+    tagClass: 'tag-urgent',
+    score: { total: 17, demand: 5, fit: 4, timing: 4, competition: 4 },
+    evidence: 'Massive demand on WhatsApp groups, Facebook. Same questions answered repeatedly everywhere.',
+    action: 'Deploy WhatsApp-first onboarding via Twilio'
+  },
+  {
+    rank: 5,
+    title: 'Business Plan Builder',
+    category: 'finance',
+    stage: 'future',
+    tag: 'Q3 2026',
+    tagClass: 'tag-established',
+    score: { total: 16, demand: 4, fit: 5, timing: 4, competition: 3 },
+    evidence: 'Required for Dev Bank loans, Green Tech Fund, SBB grants. No guided tool exists for Guyana.',
+    action: 'Template + guided wizard'
+  },
+  {
+    rank: 6,
+    title: 'Tender Alert System',
+    category: 'tenders',
+    stage: 'build',
+    tag: 'Building Now',
+    tagClass: 'tag-urgent',
+    score: { total: 16, demand: 5, fit: 5, timing: 3, competition: 3 },
+    evidence: 'eProcure portal launched Feb 2026. 22 active tenders. People still ask "where to find tenders" daily.',
+    action: 'Already building — notification service'
+  },
+  {
+    rank: 7,
+    title: 'GRA Tax Calculator',
+    category: 'compliance',
+    stage: 'future',
+    tag: 'Q3 2026',
+    tagClass: 'tag-established',
+    score: { total: 13, demand: 4, fit: 4, timing: 3, competition: 2 },
+    evidence: '"How to calculate taxes Guyana" recurring search. GRA Mobile padna app launched — confusion about use.',
+    action: 'Simple calculator page — huge SEO value'
+  },
+  {
+    rank: 8,
+    title: 'Compare: Banks, Internet, Accounting',
+    category: 'tools',
+    stage: 'future',
+    tag: 'Q4 2026',
+    tagClass: 'tag-established',
+    score: { total: 12, demand: 3, fit: 3, timing: 3, competition: 3 },
+    evidence: '"Best bank for small business Guyana", "best internet provider Guyana" — buying-intent searches',
+    action: 'Affiliate/referral vertical'
+  },
+  {
+    rank: 9,
+    title: 'NIS Contribution Calculator',
+    category: 'compliance',
+    stage: 'future',
+    tag: 'Q3 2026',
+    tagClass: 'tag-established',
+    score: { total: 11, demand: 3, fit: 4, timing: 2, competition: 2 },
+    evidence: 'Employers confused about 8.4% employer + 5.6% employee contributions',
+    action: 'Simple calculator'
+  },
+  {
+    rank: 10,
+    title: 'Construction Cost Estimator',
+    category: 'finance',
+    stage: 'future',
+    tag: 'Q4 2026',
+    tagClass: 'tag-established',
+    score: { total: 10, demand: 3, fit: 2, timing: 3, competition: 2 },
+    evidence: '"How much to build a house in Guyana" has real search volume. Construction boom driving interest.',
+    action: 'Monetize with contractor leads'
+  }
+];
+
+const demandSignals = [
+  { query: '"How to apply for Development Bank loan"', intensity: 5, insight: '🚀 Spiking — bill tabled Jun 5, 2026. No established how-to content exists.' },
+  { query: '"How to register a business in Guyana"', intensity: 5, insight: 'Sustained high volume. DCRA registration is step 1 for everything.' },
+  { query: '"How to get Local Content certification"', intensity: 4, insight: 'Growing post-summit. Certification times just slashed.' },
+  { query: '"Where to find government tenders Guyana"', intensity: 5, insight: 'New eProcure portal solves half the problem. People still need alerts.' },
+  { query: '"How to calculate GRA taxes"', intensity: 4, insight: 'Recurring monthly — especially April/July/October filing windows.' },
+  { query: '"Best bank for small business in Guyana"', intensity: 3, insight: 'Buying intent. No comparison site exists for Guyana.' },
+  { query: '"How to prepare business plan"', intensity: 4, insight: 'Required for Dev Bank loan apps. No guided tool exists for Guyana context.' },
+  { query: '"How much does a business website cost Guyana"', intensity: 3, insight: 'Digital adoption driving this. Leads for web devs.' },
+  { query: '"How to get digital ID card Guyana"', intensity: 3, insight: 'Govt digital ID rollout creating new search demand.' }
+];
+
+const velocities = [
+  { label: 'Development Bank loan searches', pct: 95, color: 'var(--red)' },
+  { label: 'Local Content certification', pct: 78, color: 'var(--amber)' },
+  { label: 'eProcurement searches', pct: 72, color: 'var(--amber)' },
+  { label: 'GRA digital services', pct: 55, color: 'var(--primary)' },
+  { label: 'Business registration guides', pct: 45, color: 'var(--primary)' },
+  { label: 'Construction cost queries', pct: 35, color: 'var(--surface4)' },
+  { label: 'Travel/tourism to Guyana', pct: 30, color: 'var(--surface4)' },
+  { label: 'Diaspora investment queries', pct: 40, color: 'var(--primary)' }
+];
+
+// === RENDER ===
+function renderOpportunities(filter) {
+  const grid = document.getElementById('oppGrid');
+  const filtered = filter === 'all'
+    ? opportunities
+    : opportunities.filter(o => o.stage === filter || o.category === filter);
+
+  grid.innerHTML = filtered.map((o, i) => {
+    const rankClass = i < 3 ? `rank-${i+1}` : 'rank-other';
+    const sbBars = ['demand','fit','timing','competition'].map(k =>
+      `<div class="sb ${(o.score[k]) >= 3 ? 'sb-on' : 'sb-off'}"></div>`
+    ).join('');
+
+    return `
+      <div class="opp-card" data-category="${o.category}" data-stage="${o.stage}">
+        <div class="opp-rank ${rankClass}">${o.rank}</div>
+        <div class="opp-body">
+          <h3>${o.title}</h3>
+          <div class="tags">
+            <span class="tag ${o.tagClass}">${o.tag}</span>
+            <span class="tag" style="background:var(--surface3);color:var(--text3);text-transform:capitalize">${o.category}</span>
+          </div>
+          <div class="score-breakdown">
+            ${sbBars}
+          </div>
+          <p style="font-size:12px;color:var(--text3);margin-top:6px">${o.evidence}</p>
+          <p style="font-size:12px;font-weight:600;color:var(--primary);margin-top:4px">→ ${o.action}</p>
+        </div>
+        <div class="opp-score">
+          <div class="score-num">${o.score.total}</div>
+          <div class="score-label">/20</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderDemand() {
+  const grid = document.getElementById('demandGrid');
+  grid.innerHTML = demandSignals.map(d => {
+    const dots = Array.from({length: 5}, (_, i) =>
+      `<div class="signal-dot ${i < d.intensity ? `signal-${d.intensity}` : 'signal-1'}"></div>`
+    ).join('');
+    return `
+      <div class="demand-card">
+        <div class="query">${d.query}</div>
+        <div class="signals">${dots}</div>
+        <div class="insight">${d.insight}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderVelocity() {
+  const list = document.getElementById('velocityList');
+  list.innerHTML = velocities.map(v => `
+    <div class="velocity-item">
+      <span class="label">${v.label}</span>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width:${v.pct}%;background:${v.color}"></div>
+      </div>
+      <span class="pct">${v.pct}%</span>
+    </div>
+  `).join('');
+}
+
+// Filter pills
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    renderOpportunities(pill.dataset.filter);
+  });
+});
+
+// Init
+renderOpportunities('all');
+renderDemand();
+renderVelocity();
+</script>
+</body>
+</html>
